@@ -8,9 +8,10 @@
     <link rel="preload" as="image" href="mariposa.webp">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&family=Inter:wght@400;500;600&family=Montserrat:wght@500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="CCSB.css?v=27">
-    <link rel="stylesheet" href="telon.css?v=2">
+    <link rel="stylesheet" href="sobre-intro.css?v=1">
+    <link rel="preload" as="image" href="sobre-poster.jpg">
     <script src="https://cdn.lordicon.com/lordicon.js"></script>
     <style>
         /* Carrusel: 3 imágenes simultáneamente con foto central destacada */
@@ -149,13 +150,21 @@
 
     </style>
 </head>
-<body data-iv-fecha="2027-12-19T18:00:00-04:00">
+<body class="sobre-activo" data-iv-fecha="2027-12-19T18:00:00-04:00">
     <div class="main-center">
-        <!-- Intro: telón de seda. Al tocarlo se abre y arranca la música (telon.js) -->
-        <div id="introVideo" class="intro-video telon">
-            <canvas id="telonTela" aria-hidden="true"></canvas>
-            <button id="telonAbrir" type="button">Toca la tela para abrir</button>
+    <!-- Entrada: video del sobre. Se toca para abrir; al terminar entra a la invitación (sobre-intro.js) -->
+    <div id="sobreIntro" role="button" tabindex="0" aria-label="Toca para abrir la invitación de Yerianny">
+        <video id="sobreVideo" class="sv-video" src="sobre.mp4" poster="sobre-poster.jpg"
+               playsinline webkit-playsinline preload="auto" disablepictureinpicture
+               controlslist="nodownload nofullscreen noremoteplayback"></video>
+        <div class="sv-halo" aria-hidden="true"></div>
+        <div class="sv-pista" aria-hidden="true">
+            <span class="sv-nombres">Yerianny</span>
+            <span class="sv-toca">Toca el sello para abrir</span>
         </div>
+    </div>
+    <div id="svVelo" aria-hidden="true"></div>
+    <canvas id="svDestellos" aria-hidden="true"></canvas>
 
         <!-- Música de fondo -->
         <audio id="bgMusic" src="musica.mp3" loop preload="auto"></audio>
@@ -430,8 +439,8 @@
             } catch(e) {}
         })();
         </script>
-        <script src="JAVAB.js?v=27" defer></script>
-        <script src="telon.js?v=2" defer></script>
+        <script src="JAVAB.js?v=28" defer></script>
+        <script src="sobre-intro.js?v=1" defer></script>
         <script src="https://invitavale.com/Administraci-n/v2/assets/invitacion.js" defer></script>
 </body>
 </html>

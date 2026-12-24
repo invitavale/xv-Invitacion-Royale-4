@@ -111,67 +111,46 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 
 // =========================================================
-// Intro con el telón de seda (telon.js dibuja la tela y avisa por eventos).
-// telon:abre    -> el toque del invitado: arranca la música en ese mismo gesto,
-//                  que es lo que exigen iPhone y Android para dejar sonar audio
-// telon:portada -> la tela empieza a separarse: entra la portada
-// telon:fin     -> la tela ya salió: se quita la intro
+// Entrada con el video del sobre (sobre-intro.js avisa por eventos).
+// sobre:toque   -> el toque del invitado: se habilita la música (lo exige iPhone)
+// sobre:musica  -> segundo 5 del video: empieza a sonar
+// sobre:portada -> termina el video: entra la portada
 // =========================================================
 function initializeIntro() {
-    const intro = document.getElementById('introVideo');
+    const intro = document.getElementById('sobreIntro');
     const audio = document.getElementById('bgMusic');
     const root = document.documentElement;
     if (!intro) { root.classList.remove('intro-lock'); return; }
+    let sonando = false;
 
-    let started = false, finished = false;
-
-    const finish = () => {
-        if (finished) return;
-        finished = true;
-        window.scrollTo(0, 0);
-        root.classList.remove('intro-lock');
-        root.classList.add('intro-done');            // entra la portada
-        subirMusica(audio);
-    };
-
-    const start = () => {
-        if (started) return;
-        started = true;
+    intro.addEventListener('sobre:toque', () => {
         enableMusic = true;
-        const mp = document.getElementById('musicPlayer');
-        if (mp) mp.style.display = 'block';
-
-        if (audio) {
-            try { audio.currentTime = 0; } catch (e) {}
-            audio.muted = false;
-            try { audio.volume = 0.55; } catch (e) {}   // suave mientras se abre el telón
-            const pa = audio.play();
-            if (pa && pa.catch) pa.catch(() => {});
-        }
-        setTimeout(finish, 4000);                       // redes de seguridad
-        setTimeout(() => intro.remove(), 14000);
-
-        // Si el teléfono no dejó sonar la música, el próximo toque la arranca
+        if (!audio) return;
+        audio.muted = true;                             // deja el audio autorizado, todavía en silencio
+        const p = audio.play();
+        if (p && p.then) p.then(() => { if (!sonando) { audio.pause(); audio.currentTime = 0; } }).catch(() => {});
+    });
+    intro.addEventListener('sobre:musica', () => {
+        sonando = true;
+        if (!audio) return;
+        try { audio.currentTime = 0; audio.volume = 0.1; } catch (e) {}
+        audio.muted = false;
+        subirMusica(audio);
+        // Si el teléfono no la dejó sonar, el próximo toque la arranca
         const retry = () => {
-            if (!audio || !audio.paused || userPausedMusic) {
+            if (!audio.paused || userPausedMusic) {
                 ['click', 'touchend'].forEach(ev => document.removeEventListener(ev, retry, true));
                 return;
             }
             audio.play().catch(() => {});
         };
         setTimeout(() => ['click', 'touchend'].forEach(ev => document.addEventListener(ev, retry, true)), 600);
-    };
-
-    intro.addEventListener('telon:abre', start);
-    intro.addEventListener('telon:portada', finish);
-    intro.addEventListener('telon:fin', () => intro.remove());
-    // Si telon.js no cargó, la entrada sigue abriendo con un toque
-    setTimeout(() => { if (!window.telon) intro.classList.add('cosido'); }, 6000);
-    intro.addEventListener('click', () => {
-        if (window.telon) return;
-        start(); finish();
-        intro.classList.add('is-leaving');
-        setTimeout(() => intro.remove(), 2000);
+    });
+    intro.addEventListener('sobre:portada', () => {
+        root.classList.remove('intro-lock');
+        root.classList.add('intro-done');
+        const mp = document.getElementById('musicPlayer');
+        if (mp) setTimeout(() => { mp.style.display = 'block'; }, 2400);
     });
 }
 
