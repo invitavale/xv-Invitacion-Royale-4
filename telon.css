@@ -2,7 +2,12 @@
 .intro-video.telon { background: #7d3546; transition: background-color 0.5s 0.4s, opacity 1.2s, visibility 1.2s; cursor: default; }
 .intro-video.telon.con-tela { background: transparent; transition: none; }
 .telon #telonTela { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; touch-action: none; cursor: pointer; transition: opacity 1.4s; -webkit-user-select: none; user-select: none; }
-.telon.sin-webgl #telonTela { background: linear-gradient(100deg, #b9687a, #e9aeb7 30%, #b9687a 55%, #e3a0ab 80%, #a95a6c); }
+/* Respaldo para teléfonos sin gráficos 3D: tela fija con el nombre */
+.telon.sin-webgl #telonTela { background: linear-gradient(rgba(74, 20, 36, 0.1), rgba(74, 20, 36, 0.3) 45%, rgba(74, 20, 36, 0.1)), repeating-linear-gradient(90deg, #a34a5e 0, #d98a99 26px, #edbcc4 40px, #cf7888 58px, #a34a5e 84px); }
+.telon-nombre { position: absolute; inset: 32% 16px auto; text-align: center; font-family: 'Playfair Display', serif; font-weight: 700; color: #F8DC94; text-shadow: 0 2px 3px #4A1424, 0 0 12px #4A1424; pointer-events: none; transition: opacity 0.8s; }
+.telon-nombre small { display: block; font-size: 30px; }
+.telon-nombre b { display: block; font-size: clamp(46px, 16vw, 84px); line-height: 1.15; overflow-wrap: anywhere; }
+.telon.abierto .telon-nombre { opacity: 0; }
 .telon.abierto, .telon.abierto * { pointer-events: none; }
 #telonAbrir {
     position: absolute; left: 50%; bottom: calc(7vh + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%);

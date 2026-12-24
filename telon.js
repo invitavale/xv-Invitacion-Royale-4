@@ -153,8 +153,7 @@ const FS=`#version 300 es
 precision highp float;in float vQ,vY;out vec4 O;void main(){float a=.72*pow(1.-vQ,2.2)*smoothstep(1.03,.9,vY);O=vec4(.09*a,.02*a,.04*a,a);}`;
 
 if(!gl){esc.classList.add('sin-webgl'); // teléfono sin WebGL2: telón liso con cierre simple
-  cv.style.cssText='background:linear-gradient(100deg,#b9687a,#e9aeb7 30%,#b9687a 55%,#e3a0ab 80%,#a95a6c);transition:opacity 1.4s';
-  esc.classList.add('cosido');window.telon={};esc.addEventListener('click',()=>{esc.classList.add('abierto');cv.style.opacity=0;avisa('telon:abre');avisa('telon:portada');setTimeout(()=>avisa('telon:fin'),1500)},{once:true});
+  const n=document.createElement('div');n.className='telon-nombre';n.innerHTML='<small></small><b></b>';n.children[0].textContent=CONFIG.arriba;n.children[1].textContent=CONFIG.nombre;esc.append(n);esc.classList.add('cosido');window.telon={};esc.addEventListener('click',()=>{esc.classList.add('abierto');cv.style.opacity=0;avisa('telon:abre');avisa('telon:portada');setTimeout(()=>avisa('telon:fin'),1500)},{once:true});
 }else{
 const prog=(v,f)=>{const p=gl.createProgram();for(const[t,s]of[[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]]){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));gl.attachShader(p,o)}
   gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))console.error(gl.getProgramInfoLog(p));const c={};return{p,u:n=>n in c?c[n]:c[n]=gl.getUniformLocation(p,n)}};
