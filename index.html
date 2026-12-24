@@ -4,13 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Yerianny - Mis XV Años</title>
-    <link rel="preload" as="image" href="intro-poster.jpg">
     <link rel="preload" as="image" href="foto0.jpg">
     <link rel="preload" as="image" href="mariposa.webp">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="CCSB.css?v=26">
+    <link rel="stylesheet" href="CCSB.css?v=27">
+    <link rel="stylesheet" href="telon.css?v=1">
     <script src="https://cdn.lordicon.com/lordicon.js"></script>
     <style>
         /* Carrusel: 3 imágenes simultáneamente con foto central destacada */
@@ -151,21 +151,10 @@
 </head>
 <body data-iv-fecha="2027-12-19T18:00:00-04:00">
     <div class="main-center">
-        <!-- Intro: video de la puerta. Al tocarlo arranca todo (video + música) -->
-        <div id="introVideo" class="intro-video" role="button" tabindex="0"
-             aria-label="Toca para abrir la invitación de Yerianny">
-            <video id="doorVideo" poster="intro-poster.jpg"
-                   playsinline webkit-playsinline preload="auto">
-                <source src="intro.mp4" type="video/mp4">
-                <source src="intro.webm" type="video/webm">
-            </video>
-            <div class="intro-light"></div>
-            <button class="intro-hint" type="button" tabindex="-1">
-                <span class="intro-play" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" width="16" height="16"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>
-                </span>
-                Toca para abrir
-            </button>
+        <!-- Intro: telón de seda. Al tocarlo se abre y arranca la música (telon.js) -->
+        <div id="introVideo" class="intro-video telon">
+            <canvas id="telonTela" aria-hidden="true"></canvas>
+            <button id="telonAbrir" type="button">Toca la tela para abrir</button>
         </div>
 
         <!-- Música de fondo -->
@@ -441,7 +430,8 @@
             } catch(e) {}
         })();
         </script>
-        <script src="JAVAB.js?v=26" defer></script>
+        <script src="JAVAB.js?v=27" defer></script>
+        <script src="telon.js?v=1" defer></script>
         <script src="https://invitavale.com/Administraci-n/v2/assets/invitacion.js" defer></script>
 </body>
 </html>

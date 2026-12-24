@@ -1,0 +1,26 @@
+/* Telón de seda: entrada animada (ver telon.js) */
+.intro-video.telon { background: #7d3546; transition: background-color 0.5s 0.4s, opacity 1.2s, visibility 1.2s; cursor: default; }
+.intro-video.telon.con-tela { background: transparent; transition: none; }
+.telon #telonTela { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; touch-action: none; cursor: pointer; transition: opacity 1.4s; -webkit-user-select: none; user-select: none; }
+.telon.sin-webgl #telonTela { background: linear-gradient(100deg, #b9687a, #e9aeb7 30%, #b9687a 55%, #e3a0ab 80%, #a95a6c); }
+.telon.abierto, .telon.abierto * { pointer-events: none; }
+#telonAbrir {
+    position: absolute; left: 50%; bottom: calc(7vh + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%);
+    min-height: 50px; padding: 11px 28px; border: 0; border-radius: 26px; white-space: nowrap;
+    background: rgba(74, 20, 36, 0.85); color: #FFECCB; font: 500 22px/1.2 'Cormorant Garamond', serif;
+    cursor: pointer; opacity: 0; transition: opacity 0.9s;
+}
+.telon.cosido #telonAbrir { opacity: 1; animation: telon-late 2.8s ease-in-out infinite; }
+.telon.abierto #telonAbrir { opacity: 0; animation: none; transition-duration: 0.3s; }
+#telonAbrir:focus-visible { outline: 2px solid #F6DC9C; outline-offset: 3px; }
+@keyframes telon-late { 50% { transform: translateX(-50%) scale(1.04); } }
+
+/* La portada espera a media luz y se ilumina mientras se abre el telón */
+html.intro-lock .hero-bg { transform: scale(1.14); filter: brightness(0.5); }
+html.intro-done .hero-bg { animation: portada-telon 3.8s cubic-bezier(0.16, 0.7, 0.2, 1) both; }
+@keyframes portada-telon { from { transform: scale(1.14); filter: brightness(0.5); } to { transform: scale(1); filter: none; } }
+html.intro-done .hero-text > .hero-kicker { animation-delay: 2.2s; }
+html.intro-done .hero-text > .names { animation-delay: 2.45s, 4.5s; }
+html.intro-done .hero-text > .hero-frase { animation-delay: 2.8s; }
+html.intro-done .hero-text > .scroll-indicator { animation-delay: 3.2s, 4.8s; }
+@media (prefers-reduced-motion: reduce) { .telon.cosido #telonAbrir { animation: none; } }
