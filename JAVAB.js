@@ -352,7 +352,7 @@ function updateMusicIcon() {
 
 // Countdown
 function initializeCountdown() {
-    const targetDate = new Date('2026-12-20T15:30:00').getTime();
+    const targetDate = new Date(document.body.dataset.ivFecha).getTime() /* la fecha va en <body data-iv-fecha> */;
     
     function updateCountdown() {
         const now = new Date().getTime();
@@ -554,10 +554,6 @@ function showGifts() {
     window.open('https://cuentapro11.github.io/numero-cuenta-ejemplo/', '_blank');
 }
 
-function confirmAttendance() {
-    // Ejemplo: aquí se debe colocar el enlace real al formulario de Google Forms.
-    window.open('https://docs.google.com/forms/d/e/1FAIpQLSdIYoM33yAkMmS4DZCRVmO9_IE0gZT4eEw8cV0r2PgWlYE0Ag/viewform?usp=header', '_blank');
-}
 
 // Sistema de Toast
 function showToast(title, message) {
