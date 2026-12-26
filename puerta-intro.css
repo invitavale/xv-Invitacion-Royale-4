@@ -19,7 +19,7 @@ body.sobre-activo { overflow: hidden; height: 100%; }
     top: 0;
     bottom: 0;
     width: 50.1%;
-    background: #a86a66;              /* tono de la puerta mientras carga la imagen */
+    background: #a9544f;              /* tono de la puerta mientras carga la imagen */
     overflow: hidden;
     backface-visibility: hidden;
     -webkit-backface-visibility: hidden;

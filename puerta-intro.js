@@ -11,10 +11,10 @@
 'use strict';
 // Medidas de la imagen (de 0 a 1). Las franjas lisas se estiran para llenar
 // cualquier pantalla sin deformar la corona ni las molduras de las esquinas.
-const LINEA = 0.5015;
-const FILAS = [[0.115, 0.205], [0.515, 0.57], [0.745, 0.875]];
-const COLS_IZQ = [[0.135, 0.245]], COLS_DER = [[0.755, 0.865]];
-const CORONA = 0.31, PLACA = 0.815;
+const LINEA = 0.5;
+const FILAS = [[0.082, 0.265], [0.513, 0.577], [0.727, 0.889]];
+const COLS_IZQ = [[0.164, 0.299]], COLS_DER = [[0.701, 0.836]];
+const CORONA = 0.342, PLACA = 0.808;
 
 const $ = (id) => document.getElementById(id);
 const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -34,7 +34,7 @@ const ubica = (ts, v) => { const t = ts.find(t => v <= t[0] + t[1]) || ts[ts.len
 function pinta(img, intro) {
     const W = intro.clientWidth, H = intro.clientHeight, iw = img.naturalWidth, ih = img.naturalHeight;
     if (!W || !H || !iw) return;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2.5), e = Math.min(W / iw, H / ih);
+    const dpr = Math.min(window.devicePixelRatio || 1, 2.5), e = Math.min(W / iw, H / (ih * 0.8));
     const filas = tramos(0, 1, FILAS, ih * e, H);
     [['ptIzq', 0, LINEA, COLS_IZQ], ['ptDer', LINEA, 1, COLS_DER]].forEach(([id, a, b, franjas]) => {
         const c = $(id), w = W * 0.501;
@@ -61,7 +61,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const repinta = () => { if (!abierta) pinta(img, intro); };
     let abierta = false;
     img.onload = repinta;
-    img.src = 'puerta.jpg';
+    img.src = 'puerta.jpg?v=2';
     window.addEventListener('resize', repinta);
 
     const abre = () => {
