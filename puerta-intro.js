@@ -16,6 +16,7 @@ const FILAS = [[0.082, 0.265], [0.513, 0.577], [0.727, 0.889]];
 const COLS_IZQ = [[0.164, 0.299]], COLS_DER = [[0.701, 0.836]];
 const CORONA = 0.342, PLACA = 0.808;
 
+let gl3d = null;
 const $ = (id) => document.getElementById(id);
 const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -46,6 +47,7 @@ function pinta(img, intro) {
             if (x1 > x0 && y1 > y0) g.drawImage(img, sx * iw, sy * ih, sw * iw, sh * ih, x0, y0, x1 - x0, y1 - y0);
         }));
     });
+    if (gl3d) gl3d.carga($('ptIzq'), $('ptDer'), W, H, dpr);
     intro.style.setProperty('--corona', ubica(filas, CORONA) + 'px');
     intro.style.setProperty('--placa', ubica(filas, PLACA) + 'px');
 }
@@ -56,6 +58,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const avisa = (n) => intro.dispatchEvent(new CustomEvent(n));
     const nombre = document.querySelector('.hero-text .names');
     if (nombre) $('ptNombre').textContent = nombre.textContent.trim();
+
+    try { gl3d = !quieto && window.Puerta3D ? window.Puerta3D($('ptGL')) : null; } catch (e) { gl3d = null; }
+    if (!gl3d) intro.classList.add('sin-gl');
+    $('ptGL').addEventListener('webglcontextlost', () => { if (!abierta) { gl3d = null; intro.classList.add('sin-gl'); } });
 
     const img = new Image();
     const repinta = () => { if (!abierta) pinta(img, intro); };
@@ -72,25 +78,48 @@ document.addEventListener('DOMContentLoaded', () => {
         intro.setAttribute('aria-label', 'Abriendo la invitación');
         avisa('sobre:toque');
         document.body.classList.add('pt-abre');
+        if (gl3d) anima(gl3d);
         setTimeout(() => avisa('sobre:musica'), 700);
-        if (!quieto) setTimeout(() => { destellos(3600); mariposas(); }, 1000);
+        if (!quieto) setTimeout(() => { destellos(3600); mariposas(); }, 1700);
         setTimeout(() => {
             document.body.classList.remove('sobre-activo');
             avisa('sobre:portada');
             intro.style.pointerEvents = 'none';
-        }, quieto ? 700 : 3400);
+        }, quieto ? 700 : 3900);
         setTimeout(() => {
             ['sobreIntro', 'svVelo', 'svDestellos'].forEach(id => $(id)?.remove());
             document.querySelectorAll('.pt-mariposa').forEach(m => m.remove());
             document.body.classList.remove('pt-abre');
             window.removeEventListener('resize', repinta);
-        }, 5600);
+        }, 6200);
     };
     intro.addEventListener('click', abre);
     intro.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abre(); }
     });
 });
+
+// Movimiento: cede el seguro, las hojas pesadas toman impulso y frenan suave
+const lim = (v) => Math.min(1, Math.max(0, v));
+const suave = (v) => { v = lim(v); return v * v * v * (v * (v * 6 - 15) + 10); };
+function angulo(t) {
+    const cede = lim((t - .5) / .55);                       // golpecito del seguro, con rebote
+    const a = 3 * (1 - Math.exp(-5.5 * cede) * Math.cos(9 * cede));
+    const k = lim((t - 1.15) / 2.75);                       // arranca lento y frena largo
+    const giro = Math.pow(k, 2.1) * (1 + 2.1 * (1 - k) * (1 + .55 * (1 - k))) ;
+    return (a + 94 * Math.min(giro, 1.0)) * Math.PI / 180;
+}
+function anima(d) {
+    const t0 = performance.now(), hero = document.querySelector('.hero-bg');
+    hero.style.transition = 'none';
+    requestAnimationFrame(function f(n) {
+        const t = (n - t0) / 1000, av = suave((t - 2.0) / 2.3);
+        d.dibuja(angulo(t), angulo(t - .07), av, suave((t - .4) / .8) * (1 - .75 * suave((t - 2.6) / 1.6)));
+        hero.style.transform = `scale(${.93 + .07 * av})`;   // la portada se acerca al entrar
+        if (t < 4.5) requestAnimationFrame(f);
+        else { $('sobreIntro')?.style.setProperty('visibility', 'hidden'); hero.style.transform = hero.style.transition = ''; }
+    });
+}
 
 // Mariposas que salen por la puerta
 function mariposas() {

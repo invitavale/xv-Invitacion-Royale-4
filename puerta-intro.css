@@ -86,7 +86,7 @@ body.sobre-activo { overflow: hidden; height: 100%; }
     inset: 0;
     z-index: 9999;
     pointer-events: none;
-    background: radial-gradient(ellipse 75% 60% at 50% 44%, #fffdf6 0%, #ffefcf 35%, rgba(255, 214, 150, .75) 70%, rgba(214, 140, 110, .55) 100%);
+    background: radial-gradient(ellipse 75% 60% at 50% 44%, rgba(255, 250, 236, .92) 0%, rgba(255, 234, 196, .8) 35%, rgba(255, 208, 145, .6) 70%, rgba(190, 115, 85, .5) 100%);
 }
 #svDestellos { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 10001; pointer-events: none; }
 
@@ -109,22 +109,43 @@ body.sobre-activo { overflow: hidden; height: 100%; }
     45% { opacity: 1; transform: translate(-50%, -50%) scale(1.3); }
     100% { opacity: 0; transform: translate(-50%, -50%) scale(1.5); }
 }
-#sobreIntro.is-playing .pt-izq { animation: ptAbreIzq 3.2s .75s cubic-bezier(.55, .04, .25, 1) both; }
-#sobreIntro.is-playing .pt-der { animation: ptAbreDer 3.2s .75s cubic-bezier(.55, .04, .25, 1) both; }
-#sobreIntro.is-playing .pt-hoja::after { animation: ptSombra 2.4s .75s ease-in both; }
-#sobreIntro.is-playing .pt-escena { animation: ptAvanza 2.8s 1.7s cubic-bezier(.6, 0, .4, 1) both; }
+#sobreIntro.sin-gl.is-playing .pt-izq { animation: ptAbreIzq 3.2s .75s cubic-bezier(.55, .04, .25, 1) both; }
+#sobreIntro.sin-gl.is-playing .pt-der { animation: ptAbreDer 3.2s .75s cubic-bezier(.55, .04, .25, 1) both; }
+#sobreIntro.sin-gl.is-playing .pt-hoja::after { animation: ptSombra 2.4s .75s ease-in both; }
+#sobreIntro.sin-gl.is-playing .pt-escena { animation: ptAvanza 2.8s 1.7s cubic-bezier(.6, 0, .4, 1) both; }
 @keyframes ptAbreIzq { from { transform: perspective(1100px) rotateY(0deg); } to { transform: perspective(1100px) rotateY(87deg); } }
 @keyframes ptAbreDer { from { transform: perspective(1100px) rotateY(0deg); } to { transform: perspective(1100px) rotateY(-87deg); } }
 @keyframes ptSombra { to { opacity: 1; } }
 /* la cámara cruza la puerta */
 @keyframes ptAvanza { 70% { opacity: 1; } to { transform: scale(1.7); opacity: 0; } }
 
-body.pt-abre #svVelo { animation: ptLuz 2.9s 1.2s ease-in-out both; }
+body.pt-abre #svVelo { animation: ptLuz 2.5s 1.4s ease-in-out both; }
+/* resplandor que se cuela por la rendija y crece */
+.pt-fuga {
+    position: absolute; inset: 0; opacity: 0; pointer-events: none; mix-blend-mode: screen;
+    background: radial-gradient(ellipse 50% 75% at 50% 46%, rgba(255, 238, 200, .95), rgba(255, 200, 130, .4) 40%, transparent 72%);
+}
+#sobreIntro.is-playing .pt-fuga { animation: ptFuga 3.3s .5s ease-in-out both; }
+@keyframes ptFuga {
+    0% { opacity: 0; transform: scaleX(.03); }
+    18% { opacity: .75; transform: scaleX(.08); }
+    50% { opacity: .6; transform: scaleX(.75); }
+    100% { opacity: 0; transform: scaleX(1.5); }
+}
+.pt-hoja { z-index: 0; }
+#ptGL { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.sin-gl #ptGL { display: none; }
+#sobreIntro.is-playing:not(.sin-gl) .pt-hoja { visibility: hidden; }
+
 @keyframes ptLuz { to { opacity: 0; } }
 
 /* La portada espera un poco más cerca y se acomoda mientras se abren */
 html .hero-bg { animation: none !important; }
-body.sobre-activo .hero-bg { transform: scale(1.22); }
+body.sobre-activo .hero-bg { transform: scale(.93); }
+.hero-section { background-color: #24110f; }
+/* las guirnaldas entran al final, cuando ya se cruzó la puerta */
+body.sobre-activo .top-garland, body.sobre-activo .content > .section-divider:first-child { opacity: 0; }
+.top-garland, .content > .section-divider:first-child { transition: opacity 1.4s ease; }
 body.pt-abre .hero-bg { transform: none; transition: transform 3.6s .75s cubic-bezier(.3, .1, .2, 1); }
 
 /* textos de la portada: entran cuando ya se cruzó la puerta */
