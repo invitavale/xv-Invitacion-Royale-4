@@ -10,8 +10,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&family=Inter:wght@400;500;600&family=Montserrat:wght@500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="CCSB.css?v=27">
-    <link rel="stylesheet" href="sobre-intro.css?v=1">
-    <link rel="preload" as="image" href="sobre-poster.jpg">
+    <link rel="stylesheet" href="puerta-intro.css?v=1">
+    <link rel="preload" as="image" href="puerta.jpg">
     <script src="https://cdn.lordicon.com/lordicon.js"></script>
     <style>
         /* Carrusel: 3 imágenes simultáneamente con foto central destacada */
@@ -150,17 +150,18 @@
 
     </style>
 </head>
-<body class="sobre-activo" data-iv-fecha="2027-12-19T18:00:00-04:00">
+<body class="sobre-activo" data-iv-fecha="2027-12-31T18:00:00-04:00">
     <div class="main-center">
-    <!-- Entrada: video del sobre. Se toca para abrir; al terminar entra a la invitación (sobre-intro.js) -->
+    <!-- Entrada: puertas del palacio. Se toca la corona y se abren (puerta-intro.js) -->
     <div id="sobreIntro" role="button" tabindex="0" aria-label="Toca para abrir la invitación de Yerianny">
-        <video id="sobreVideo" class="sv-video" src="sobre.mp4" poster="sobre-poster.jpg"
-               playsinline webkit-playsinline preload="auto" disablepictureinpicture
-               controlslist="nodownload nofullscreen noremoteplayback"></video>
-        <div class="sv-halo" aria-hidden="true"></div>
-        <div class="sv-pista" aria-hidden="true">
-            <span class="sv-nombres">Yerianny</span>
-            <span class="sv-toca">Toca el sello para abrir</span>
+        <div class="pt-escena" aria-hidden="true">
+            <div class="pt-hoja pt-izq"><canvas id="ptIzq"></canvas></div>
+            <div class="pt-hoja pt-der"><canvas id="ptDer"></canvas></div>
+        </div>
+        <div class="pt-halo" aria-hidden="true"></div>
+        <div class="pt-placa" aria-hidden="true">
+            <span class="pt-nombre" id="ptNombre">Yerianny</span>
+            <span class="pt-toca">Toca la corona para entrar</span>
         </div>
     </div>
     <div id="svVelo" aria-hidden="true"></div>
@@ -189,7 +190,7 @@
             </div>
             <div class="hero-content">
                 <div class="hero-text">
-                    <div class="date date-hidden" aria-hidden="true">19.12.2027</div>
+                    <div class="date date-hidden" aria-hidden="true">31.12.2027</div>
                     <p class="hero-kicker">Mis XV Años</p>
                     <h1 class="names">Yerianny</h1>
                     <p class="hero-frase">Quince primaveras han florecido en mi vida,<br>y hoy quiero celebrarlas contigo.</p>
@@ -250,7 +251,7 @@
                     <h3 class="event-title">Fiesta de XV Años</h3>
                     <div class="event-details">
                         <h4>Día</h4>
-                        <p>Domingo 19 de Diciembre - 18:00hs</p>
+                        <p>Viernes 31 de Diciembre - 18:00hs</p>
                         <p class="event-punctuality">La recepción sigue a la bienvenida</p>
                     </div>
                     <div class="event-details">
@@ -403,7 +404,7 @@
             <div class="footer-content">
                 <p>Con cariño,</p>
                 <h3>Yerianny</h3>
-                <p class="footer-date">19 de Diciembre, 2027</p>
+                <p class="footer-date">31 de Diciembre, 2027</p>
             </div>
         </footer>
         </div>
@@ -440,7 +441,7 @@
         })();
         </script>
         <script src="JAVAB.js?v=28" defer></script>
-        <script src="sobre-intro.js?v=1" defer></script>
+        <script src="puerta-intro.js?v=1" defer></script>
         <script src="https://invitavale.com/Administraci-n/v2/assets/invitacion.js" defer></script>
 </body>
 </html>
